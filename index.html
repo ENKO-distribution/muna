@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MUNA x ENKO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Archivo:wght@400;500;600&family=Archivo+Narrow:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F4EEE1; --cream-2:#EBE3D2; --ink:#181613; --ink-soft:#4a453d;
+    --red:#C7341F; --red-deep:#9c2716; --line:#d8cdb8; --good:#3f7d4f;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--cream);color:var(--ink);font-family:'Archivo',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:920px;margin:0 auto;padding:0 28px}
+  .src{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);opacity:.7}
+  .calc{color:var(--red);font-size:.7em;vertical-align:super;font-weight:700}
+  .accent{color:var(--red)}
+  em{font-style:italic}
+
+  /* HERO */
+  .hero{padding:78px 0 54px;border-bottom:2px solid var(--ink);position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;top:-40%;right:-12%;width:420px;height:420px;background:radial-gradient(circle,rgba(199,52,31,.10),transparent 68%);pointer-events:none}
+  .kicker{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--red);margin-bottom:26px;font-weight:500}
+  .hero h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2.7rem,7vw,4.9rem);line-height:.99;letter-spacing:-.02em;margin-bottom:24px}
+  .hero h1 .leak{font-style:italic;color:var(--red)}
+  .hero .lede{font-size:1.12rem;max-width:60ch;color:var(--ink-soft)}
+  .hero .lede strong{color:var(--ink)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:46px;border:1.5px solid var(--ink)}
+  .stat{padding:20px 18px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:none}
+  .stat .v{font-family:'Fraunces',serif;font-weight:600;font-size:2rem;line-height:1}
+  .stat.hot .v{color:var(--red)}
+  .stat .l{font-size:.74rem;color:var(--ink-soft);margin-top:8px;line-height:1.3}
+
+  /* SECTIONS */
+  section{padding:58px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+  .sec-num{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--red);letter-spacing:.1em;font-weight:700}
+  .sec-tag{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;background:var(--red);color:var(--cream);padding:3px 9px;border-radius:2px;font-weight:700}
+  h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.04;letter-spacing:-.015em;margin-bottom:22px}
+  h2 .accent{font-style:italic}
+  .lede{font-size:1.08rem;max-width:64ch;color:var(--ink-soft);margin-bottom:14px}
+  .lede strong{color:var(--ink)}
+  p.body{max-width:64ch;margin-bottom:14px;color:var(--ink-soft)}
+  p.body strong{color:var(--ink)}
+
+  /* TABLE */
+  .tbl{width:100%;border-collapse:collapse;margin:24px 0 10px;font-size:.9rem}
+  .tbl th{font-family:'Archivo Narrow',sans-serif;text-transform:uppercase;letter-spacing:.05em;font-size:.72rem;text-align:right;padding:9px 10px;border-bottom:1.5px solid var(--ink);color:var(--ink-soft);font-weight:700}
+  .tbl th:first-child{text-align:left}
+  .tbl td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+  .tbl td:first-child{text-align:left;font-weight:600}
+  .tbl .mono{font-family:'JetBrains Mono',monospace;font-size:.84rem}
+  .tbl tr.peak td{background:rgba(199,52,31,.05)}
+  .tbl tr.ceil td{background:rgba(63,125,79,.07)}
+  .trend-down{color:var(--red);font-weight:600}
+  .trend-flat{color:var(--ink-soft)}
+  .trend-hot{color:var(--red);font-weight:700}
+  .tnote{font-size:.78rem;color:var(--ink-soft);max-width:64ch}
+
+  /* CALLOUT */
+  .callout{border-left:3px solid var(--red);background:var(--cream-2);padding:18px 22px;margin:24px 0;font-size:1rem}
+  .callout.invert{background:var(--ink);color:var(--cream);border-left-color:var(--red)}
+  .callout.invert .src{color:var(--cream);opacity:.6}
+  .callout strong{font-weight:600}
+  .callout .big{font-family:'Fraunces',serif;font-size:1.5rem;color:var(--red);font-weight:600}
+
+  /* MATH BLOCK */
+  .math{border:1.5px solid var(--ink);margin:26px 0}
+  .math-row{display:grid;grid-template-columns:1fr auto;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line);align-items:baseline}
+  .math-row:last-child{border-bottom:none}
+  .math-row.delta{background:var(--ink);color:var(--cream)}
+  .math-lab{font-weight:600}
+  .math-lab small{display:block;font-weight:400;font-size:.8rem;color:var(--ink-soft);font-family:'JetBrains Mono',monospace;margin-top:3px}
+  .math-row.delta .math-lab small{color:var(--cream);opacity:.7}
+  .math-val{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:600;white-space:nowrap}
+  .math-row.delta .math-val{color:var(--cream)}
+  .math-val.red{color:var(--red)}
+  .math-val.green{color:var(--good)}
+
+  /* PILLARS */
+  .pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:24px 0}
+  .pillar{background:var(--cream);padding:22px}
+  .pillar .pnum{font-family:'JetBrains Mono',monospace;color:var(--red);font-size:.74rem;font-weight:700}
+  .pillar h3{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:600;margin:6px 0 8px;display:flex;align-items:center;gap:8px}
+  .pillar .ptag{font-family:'JetBrains Mono',monospace;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;background:var(--red);color:var(--cream);padding:2px 6px;border-radius:2px}
+  .pillar p{font-size:.9rem;color:var(--ink-soft)}
+  .svc{columns:2;column-gap:32px;margin:18px 0;font-size:.9rem}
+  .svc div{break-inside:avoid;padding:5px 0;border-bottom:1px solid var(--line);color:var(--ink-soft)}
+  .svc div b{color:var(--ink);font-weight:600}
+  .svc-h{font-family:'Archivo Narrow',sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;color:var(--red);font-weight:700;margin:22px 0 4px}
+
+  /* FOOTER */
+  footer{padding:48px 0 60px}
+  .foot-mark{font-family:'Fraunces',serif;font-style:italic;font-size:1.5rem}
+  .foot-mark .dot{color:var(--red)}
+  .method{font-size:.74rem;color:var(--ink-soft);margin-top:22px;max-width:78ch;line-height:1.7;border-top:1px solid var(--line);padding-top:18px}
+
+  .reveal{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media(max-width:680px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:none}.stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
+    .pillars{grid-template-columns:1fr}.svc{columns:1}
+    .tbl{font-size:.78rem}.tbl th,.tbl td{padding:8px 5px}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap reveal">
+    <div class="kicker">ENKO &nbsp;/&nbsp; for MUNA &nbsp;/&nbsp; distribution + marketing</div>
+    <h1>you are already at peak.<br>the question is <span class="leak">what comes after.</span></h1>
+    <p class="lede"><em>Dancing on the Wall</em> is doing the hard part by itself. Your top five tracks are running at roughly <strong>290K streams a day right now</strong><span class="calc">&#9670;</span> - almost entirely on launch momentum and Spotify's algorithm. The engine that should be locking that in for the next year, especially on TikTok, isn't switched on. Here is exactly where the gap is, and what holding the wave is worth.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="v">693M</div><div class="l">total streams<br><span class="src">Spotify</span></div></div>
+      <div class="stat hot"><div class="v">~290K</div><div class="l">daily streams, top 5 now<br><span class="src">Spotify &middot; est&#9670;</span></div></div>
+      <div class="stat"><div class="v">1.98M</div><div class="l">monthly listeners<br><span class="src">Spotify</span></div></div>
+      <div class="stat hot"><div class="v">~$175K</div><div class="l">lost every year without ENKO<br><span class="src">est&#9670;</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 01 THE MOMENT -->
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">01</span><span class="src">the moment</span></div>
+  <h2>a four-single rollout, <span class="accent">cresting now.</span></h2>
+  <p class="lede"><em>Dancing on the Wall</em> the album landed <strong>8 May 2026</strong>, your first in four years. It was built by a clean single rollout: <em>Dancing on the Wall</em> the lead single (Feb), <em>So What</em> (Mar), <em>Wannabeher</em> (Apr), then the album and <em>Eastside Girls</em> on release day. Monthly listeners recovered from a roughly 800K low back to <strong>1.98M</strong>.</p>
+  <p class="body">This is not a rescue case. The catalog is healthy and four of your five biggest tracks are brand new. That changes the job: not reviving a decline, but <strong>making sure a launch this strong doesn't quietly cool over the next six months</strong> - the window where roughly 80% of a release's lifetime value is decided.</p>
+</div></section>
+
+<!-- 02 THE CATALOG -->
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">02</span><span class="src">the money side</span></div>
+  <h2>top five tracks, <span class="accent">track by track.</span></h2>
+  <p class="lede">Four of these five tracks are brand new. Here is where each one stands today.</p>
+
+  <table class="tbl">
+    <thead><tr><th>Track</th><th>Released</th><th>Total streams</th><th>Daily now<span class="calc">&#9670;</span></th><th>Trend</th></tr></thead>
+    <tbody>
+      <tr class="peak"><td>Eastside Girls</td><td class="mono">8 May 26</td><td class="mono">4.74M</td><td class="mono">~150K</td><td class="trend-hot">hottest</td></tr>
+      <tr><td>Dancing on the Wall <span class="src">single</span></td><td class="mono">Feb 26</td><td class="mono">7.54M</td><td class="mono">~53K</td><td class="trend-down">cooling</td></tr>
+      <tr><td>So What</td><td class="mono">Mar 26</td><td class="mono">2.64M</td><td class="mono">~34K</td><td class="trend-flat">steady</td></tr>
+      <tr><td>Wannabeher</td><td class="mono">Apr 26</td><td class="mono">1.72M</td><td class="mono">~35K</td><td class="trend-flat">steady</td></tr>
+      <tr class="ceil"><td>Silk Chiffon</td><td class="mono">2021</td><td class="mono">96.0M</td><td class="mono">~20K</td><td class="trend-down">catalog decline</td></tr>
+    </tbody>
+  </table>
+  <p class="tnote"><span class="src">Spotify</span> &nbsp; Eastside Girls daily is the one soft estimate (no second data point in the export), taken conservatively below its +176K launch average. The rest are computed from two dated points each.</p>
+
+  <div class="callout"><strong>The honest read:</strong> only Silk Chiffon is in real long-term decline. The four new tracks are simply doing what every launch does - cresting, then starting to cool. <strong>The risk isn't lost money behind you. It's the wave in front of you.</strong></div>
+</div></section>
+
+<!-- 03 TIKTOK -->
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">03</span><span class="src">the gap</span><span class="sec-tag">primary</span></div>
+  <h2>Silk Chiffon proves the ceiling. <span class="accent">the new tracks are empty.</span></h2>
+  <p class="lede">Tie the same tracks to their TikTok sound usage and the opportunity is obvious. Silk Chiffon shows what MUNA's UGC engine does when it fires. The 2026 tracks are seeded a fraction as hard, <strong>during the exact window when each post is cheapest and feeds the algorithm hardest.</strong></p>
+
+  <table class="tbl">
+    <thead><tr><th>Track</th><th>Total streams</th><th>TikTok sounds</th><th>Sounds / 1M streams<span class="calc">&#9670;</span></th></tr></thead>
+    <tbody>
+      <tr class="ceil"><td>Silk Chiffon <span class="src">2021</span></td><td class="mono">96.0M</td><td class="mono">78,900</td><td class="mono"><strong>822</strong></td></tr>
+      <tr><td>Wannabeher</td><td class="mono">1.72M</td><td class="mono">701</td><td class="mono">408</td></tr>
+      <tr><td>Dancing on the Wall</td><td class="mono">7.54M</td><td class="mono">2,500</td><td class="mono">332</td></tr>
+      <tr class="peak"><td>Eastside Girls <span class="src">hottest track</span></td><td class="mono">4.74M</td><td class="mono">698</td><td class="trend-down mono"><strong>147</strong></td></tr>
+      <tr><td>So What</td><td class="mono">2.64M</td><td class="mono">~0</td><td class="mono">~0</td></tr>
+    </tbody>
+  </table>
+  <p class="tnote"><span class="src">TikTok sound counts &middot; Spotify streams</span> &nbsp; Sounds-per-1M is ours, to compare seeding across tracks of different sizes.</p>
+
+  <div class="callout invert">
+    <span class="big">Untapped UGC is leaving Eastside Girls behind.</span><br>
+    The track Spotify is pushing hardest right now is barely present on TikTok, while the catalog hit Silk Chiffon shows how far that same audience can carry a song. The reach that built a 96M-stream record is sitting unused on the new releases. <span class="src">that gap is the entire pitch.</span>
+  </div>
+</div></section>
+
+<!-- 04 THE MONEY -->
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">04</span><span class="src">what it's worth</span></div>
+  <h2>hold the wave, <span class="accent">or watch it drain.</span></h2>
+  <p class="lede">Modelled on the top five tracks only, so it is conservative - full-catalog upside is higher. Rate used: <strong>$4 per 1,000 streams (gross)</strong>, the mid of Spotify's payout range.</p>
+
+  <div class="math">
+    <div class="math-row">
+      <div class="math-lab">Scenario A &mdash; the wave fades<small>~130K/day avg &times; 365 = 47.5M streams</small></div>
+      <div class="math-val red">~$190K/yr</div>
+    </div>
+    <div class="math-row">
+      <div class="math-lab">Scenario B &mdash; ENKO holds it<small>250K/day avg &times; 365 = 91.3M streams</small></div>
+      <div class="math-val green">~$365K/yr</div>
+    </div>
+    <div class="math-row delta">
+      <div class="math-lab">The difference, every year<small>43.8M streams &times; $4 / 1,000</small></div>
+      <div class="math-val">~$175K</div>
+    </div>
+  </div>
+  <p class="tnote"><span class="src">est&#9670;</span> &nbsp; At a 290K/day stretch the upside reaches roughly $423K/yr and the gap roughly $233K/yr. Figures are gross, before any artist/label split.</p>
+
+  <div class="callout"><strong>Put simply:</strong> you are at the top of the curve right now. The campaign isn't about adding a spike on top - it's about <strong>refusing to give back the one you already have.</strong></div>
+</div></section>
+
+<!-- 05 WHAT WE'D DO -->
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">05</span><span class="src">the plan</span></div>
+  <h2>distribution and marketing, <span class="accent">in one engine.</span></h2>
+
+  <div class="pillars">
+    <div class="pillar"><div class="pnum">01</div><h3>TikTok sound engine <span class="ptag">primary</span></h3><p>Seed and re-seed the new tracks to Silk Chiffon density while they're hot - sound strategy, creator activation, UGC campaigns. This is the gap, so this is where we start.</p></div>
+    <div class="pillar"><div class="pnum">02</div><h3>Streaming + playlists</h3><p>Editorial and curator pitching, priority consideration via Universal Music, algorithm activation, real-time monitoring and re-pitching to hold the launch lift.</p></div>
+    <div class="pillar"><div class="pnum">03</div><h3>YouTube + Instagram</h3><p>Shorts reactivation and content cadence to convert the organic album audience into a managed second wave, secondary to TikTok.</p></div>
+    <div class="pillar"><div class="pnum">04</div><h3>Catalog management</h3><p>Keep Silk Chiffon and the back catalog earning instead of decaying - the difference between a launch and a year of growth.</p></div>
+  </div>
+
+  <div class="svc-h">Distribution &mdash; Universal Music &times; ENKO</div>
+  <div class="svc">
+    <div><b>Editorial playlist pitching</b></div>
+    <div><b>Curator playlist pitching</b></div>
+    <div><b>Priority consideration</b> via Universal Music</div>
+    <div><b>Algorithm activation</b></div>
+    <div><b>Real-time monitoring</b></div>
+    <div><b>Re-pitching</b></div>
+    <div><b>Personal distribution manager</b></div>
+  </div>
+
+  <div class="svc-h">Marketing strategy</div>
+  <div class="svc">
+    <div><b>Sound strategy on TikTok</b></div>
+    <div><b>Social media optimization</b></div>
+    <div><b>Content strategy</b> + categories</div>
+    <div><b>Key visual elements</b></div>
+    <div><b>Posting frequency</b></div>
+    <div><b>Streaming marketing</b></div>
+    <div><b>Algorithm optimization</b></div>
+    <div><b>Promo instruments</b></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="foot-mark">from ENKO, with care<span class="dot">.</span></div>
+  <div class="method">
+    Sources, taken per platform: total streams, daily average, monthly listeners (Spotify); TikTok sound counts (TikTok). Calculated by ENKO, marked &#9670;: current daily run-rate per track (recent slope of the cumulative stream curve, using two dated points from each export); sounds-per-1M streams; annual stream and revenue projections; hold-vs-fade delta. Revenue uses $4 per 1,000 streams gross, mid of the typical Spotify range; figures are estimates before any split. Eastside Girls daily is a single-point estimate, taken below its launch average. Daily-stream exports were not available, so run-rates are derived, not reported. Full working available on request.
+  </div>
+</div></footer>
+
+<script>
+  document.querySelectorAll('section, footer').forEach((el,i)=>{
+    el.style.opacity=0;
+    new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.style.animation='rise .7s cubic-bezier(.2,.7,.2,1) forwards';o.unobserve(e.target)}}),{threshold:.12}).observe(el);
+  });
+</script>
+</body>
+</html>
